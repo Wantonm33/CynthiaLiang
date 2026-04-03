@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cynthia Liang — Commercial Real Estate Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #b8975a;
+  --gold-light: #d4b47a;
+  --ink: #0f0e0d;
+  --cream: #faf8f3;
+  --warm-white: #f5f2eb;
+  --charcoal: #1a1714;
+  --mid: #6b6560;
+  --rule: rgba(184,151,90,0.25);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--charcoal);
+  color: var(--cream);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ═══════════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════════ */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(184,151,90,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+}
+
+.cursor.hover { width: 14px; height: 14px; }
+.cursor-ring.hover { width: 56px; height: 56px; border-color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 52px;
+  background: linear-gradient(180deg, rgba(26,23,20,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(0px);
+  transition: backdrop-filter 0.4s, background 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(26,23,20,0.95);
+  backdrop-filter: blur(12px);
+  padding: 18px 52px;
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0;
+  animation: fadeDown 0.8s 0.2s forwards;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250,248,243,0.6);
+  text-decoration: none;
+  transition: color 0.3s;
+  opacity: 0;
+  animation: fadeDown 0.8s forwards;
+  position: relative;
+}
+
+.nav-links li:nth-child(1) a { animation-delay: 0.3s; }
+.nav-links li:nth-child(2) a { animation-delay: 0.4s; }
+.nav-links li:nth-child(3) a { animation-delay: 0.5s; }
+.nav-links li:nth-child(4) a { animation-delay: 0.6s; }
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--cream); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+/* SLT background - right panel */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg-right {
+  position: absolute;
+  right: 0; top: 0;
+  width: 58%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-bg-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.06);
+  animation: slowZoom 12s ease-out forwards;
+  filter: brightness(0.55);
+}
+
+@keyframes slowZoom {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1.0); }
+}
+
+/* Dark overlay across whole hero */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    var(--charcoal) 0%,
+    var(--charcoal) 30%,
+    rgba(26,23,20,0.7) 55%,
+    rgba(26,23,20,0.3) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 52px 80px 52px;
+}
+
+/* Profile photo — floated over the seam */
+.hero-photo-wrap {
+  position: absolute;
+  z-index: 3;
+  right: calc(58% - 140px);
+  bottom: 0;
+  width: 340px;
+  height: 480px;
+}
+
+.hero-photo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, var(--gold) 0%, transparent 60%);
+  z-index: -1;
+  opacity: 0.6;
+}
+
+.hero-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  opacity: 0;
+  animation: fadeUp 1s 0.8s forwards;
+}
+
+.hero-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #fff;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.55s forwards;
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-tagline {
+  margin-top: 24px;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(250,248,243,0.65);
+  max-width: 380px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 36px;
+  margin-top: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s forwards;
+}
+
+.hero-stat-num {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+
+.hero-stat-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(250,248,243,0.45);
+  margin-top: 5px;
+  display: block;
+}
+
+.hero-cta {
+  margin-top: 48px;
+  display: flex;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.05s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: var(--gold);
+  color: var(--charcoal);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: 1px solid rgba(184,151,90,0.4);
+  color: var(--cream);
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.3s, transform 0.3s, background 0.3s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  background: rgba(184,151,90,0.08);
+  transform: translateY(-2px);
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 52px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250,248,243,0.35);
+  opacity: 0;
+  animation: fadeUp 0.8s 1.4s forwards;
+}
+
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--gold);
+  animation: scanLine 2s 1.5s ease-in-out infinite;
+}
+
+@keyframes scanLine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ═══════════════════════════════════════════
+   SECTIONS SHARED
+═══════════════════════════════════════════ */
+section { padding: 110px 52px; }
+
+.section-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+#about {
+  background: var(--charcoal);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-left {}
+
+.about-quote {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(250,248,243,0.75);
+  margin-top: 32px;
+  border-left: 1px solid var(--gold);
+  padding-left: 24px;
+}
+
+.about-right {
+  padding-top: 8px;
+}
+
+.about-body {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(250,248,243,0.65);
+  margin-top: 32px;
+}
+
+.about-body p + p { margin-top: 18px; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.skill-tag {
+  padding: 10px 16px;
+  border: 1px solid rgba(184,151,90,0.2);
+  font-size: 0.72rem;
+  color: rgba(250,248,243,0.6);
+  letter-spacing: 0.06em;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+
+.skill-tag:hover {
+  border-color: var(--gold);
+  color: var(--cream);
+  background: rgba(184,151,90,0.07);
+}
+
+/* ═══════════════════════════════════════════
+   EXPERIENCE
+═══════════════════════════════════════════ */
+#experience {
+  background: #141210;
+  max-width: 100%;
+}
+
+.exp-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.exp-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.exp-header .section-eyebrow { justify-content: center; }
+.exp-header .section-eyebrow::before { display: none; }
+
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--gold) 0%, rgba(184,151,90,0.1) 100%);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 56px;
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -38px;
+  top: 6px;
+  width: 12px; height: 12px;
+  border: 1px solid var(--gold);
+  background: var(--charcoal);
+  border-radius: 50%;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--gold);
+  transform: scale(1.3);
+}
+
+.timeline-company {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.01em;
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0 16px;
+  flex-wrap: wrap;
+}
+
+.timeline-role {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.timeline-period {
+  font-size: 0.68rem;
+  color: rgba(250,248,243,0.35);
+  letter-spacing: 0.06em;
+}
+
+.timeline-sep { color: rgba(184,151,90,0.3); font-size: 0.6rem; }
+
+.exp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exp-bullets li {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: rgba(250,248,243,0.55);
+  line-height: 1.65;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: color 0.3s;
+}
+
+.exp-bullets li::before {
+  content: '—';
+  color: rgba(184,151,90,0.4);
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: color 0.3s;
+}
+
+.timeline-item:hover .exp-bullets li { color: rgba(250,248,243,0.75); }
+.timeline-item:hover .exp-bullets li::before { color: var(--gold); }
+
+/* Sub-section label */
+.exp-sub-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(184,151,90,0.5);
+  margin: 14px 0 6px;
+}
+
+/* ═══════════════════════════════════════════
+   HIGHLIGHTS / STATS
+═══════════════════════════════════════════ */
+#highlights {
+  background: var(--gold);
+  padding: 80px 52px;
+}
+
+.highlights-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(0,0,0,0.15);
+}
+
+.highlight-item {
+  background: var(--gold);
+  padding: 48px 32px;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.highlight-item:hover { background: #c4a364; }
+
+.highlight-num {
+  font-family: var(--serif);
+  font-size: 3.2rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1;
+  display: block;
+}
+
+.highlight-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(26,23,20,0.65);
+  margin-top: 10px;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════
+   EDUCATION & AWARDS
+═══════════════════════════════════════════ */
+#credentials {
+  background: var(--charcoal);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+.cred-block { }
+
+.cred-item {
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(184,151,90,0.1);
+  transition: border-color 0.3s;
+}
+
+.cred-item:first-child { border-top: 1px solid rgba(184,151,90,0.1); }
+.cred-item:hover { border-color: rgba(184,151,90,0.35); }
+
+.cred-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.cred-sub {
+  font-size: 0.7rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.cred-detail {
+  font-size: 0.72rem;
+  color: rgba(250,248,243,0.4);
+  margin-top: 3px;
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT / FOOTER
+═══════════════════════════════════════════ */
+#contact {
+  background: #0d0b09;
+  padding: 100px 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#contact::before {
+  content: 'CONNECT';
+  position: absolute;
+  font-family: var(--serif);
+  font-size: 18vw;
+  font-weight: 300;
+  color: rgba(184,151,90,0.03);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.contact-inner { position: relative; z-index: 1; }
+
+.contact-name {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--cream);
+  margin: 24px 0;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform 0.3s;
+}
+
+.contact-link:hover { transform: translateY(-4px); }
+
+.contact-link-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(250,248,243,0.35);
+}
+
+.contact-link-value {
+  font-size: 0.95rem;
+  color: var(--cream);
+  font-weight: 300;
+}
+
+.contact-link:hover .contact-link-value { color: var(--gold); }
+
+footer {
+  background: #0d0b09;
+  border-top: 1px solid rgba(184,151,90,0.1);
+  padding: 24px 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-name {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  color: rgba(250,248,243,0.3);
+}
+
+.footer-note {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(250,248,243,0.2);
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  nav { padding: 22px 28px; }
+  nav.scrolled { padding: 16px 28px; }
+  .nav-links { gap: 24px; }
+
+  .hero { grid-template-columns: 1fr; }
+  .hero-bg-right { width: 100%; }
+  .hero-overlay {
+    background: linear-gradient(180deg,
+      rgba(26,23,20,0.85) 0%,
+      rgba(26,23,20,0.75) 100%
+    );
+  }
+  .hero-content { padding: 120px 28px 200px; }
+  .hero-photo-wrap {
+    right: 50%;
+    transform: translateX(50%);
+    width: 240px;
+    height: 320px;
+    bottom: 0;
+  }
+  .hero-scroll-hint { left: 28px; }
+
+  section { padding: 72px 28px; }
+  #about { grid-template-columns: 1fr; gap: 40px; }
+  .highlights-inner { grid-template-columns: 1fr 1fr; }
+  #credentials { grid-template-columns: 1fr; gap: 48px; }
+  .contact-links { gap: 32px; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ════ NAV ════ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Cynthia Liang</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-bg-right">
+      <img src="slt.jpg" alt="Singapore Land Tower lobby">
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Commercial Real Estate Leader · Singapore</p>
+    <h1 class="hero-name">
+      Cynthia<br><em>Liang</em><br>Sing Ling
+    </h1>
+    <p class="hero-tagline">
+      Senior commercial real estate leader with over 20 years driving leasing strategy, asset transformation and placemaking across Singapore's most prestigious office portfolios.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">20+</span>
+        <span class="hero-stat-label">Years</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">2.5M</span>
+        <span class="hero-stat-label">Sq Ft Portfolio</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">96%+</span>
+        <span class="hero-stat-label">Post-AEI Occupancy</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- Profile photo sits over the join line -->
+  <div class="hero-photo-wrap">
+    <img src="profile.jpg" alt="Cynthia Liang">
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span class="scroll-line"></span>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ════ ABOUT ════ -->
+<section id="about">
+  <div class="about-left reveal">
+    <p class="section-eyebrow">About</p>
+    <h2 class="section-title">Leasing strategy<br>meets asset vision</h2>
+    <blockquote class="about-quote">
+      "Integrating commercial leasing excellence with long-term asset value creation — across Singapore's most distinguished office addresses."
+    </blockquote>
+  </div>
+  <div class="about-right reveal reveal-delay-2">
+    <div class="about-body">
+      <p>
+        As Assistant General Manager, Commercial at Singapore Land Group, Cynthia oversees a personal commercial portfolio of approximately 820,000 sq ft, operating within a department-wide portfolio of 2.5 million sq ft of premium Singapore office space.
+      </p>
+      <p>
+        Her career spans the full spectrum of commercial real estate — from hands-on leasing and tenant relationship management to large-scale asset repositioning, placemaking strategy and precinct-level collaboration with government agencies.
+      </p>
+      <p>
+        With prior experience at Jones Lang LaSalle and JTC Corporation, Cynthia brings a rare combination of institutional discipline, market intelligence and commercial creativity to every asset she touches.
+      </p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-tag reveal reveal-delay-1">Commercial Leasing Strategy</div>
+      <div class="skill-tag reveal reveal-delay-2">Asset Repositioning</div>
+      <div class="skill-tag reveal reveal-delay-2">Placemaking & Precinct</div>
+      <div class="skill-tag reveal reveal-delay-3">Tenant Engagement</div>
+      <div class="skill-tag reveal reveal-delay-3">Revenue Optimisation</div>
+      <div class="skill-tag reveal reveal-delay-4">Government Relations</div>
+      <div class="skill-tag reveal reveal-delay-4">Investment Due Diligence</div>
+      <div class="skill-tag reveal reveal-delay-5">Team Leadership</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ HIGHLIGHTS ════ -->
+<div id="highlights">
+  <div class="highlights-inner">
+    <div class="highlight-item reveal">
+      <span class="highlight-num">20+</span>
+      <span class="highlight-label">Years Experience</span>
+    </div>
+    <div class="highlight-item reveal reveal-delay-1">
+      <span class="highlight-num">2.5M</span>
+      <span class="highlight-label">Sq Ft Dept Portfolio</span>
+    </div>
+    <div class="highlight-item reveal reveal-delay-2">
+      <span class="highlight-num">820k</span>
+      <span class="highlight-label">Sq Ft Direct Portfolio</span>
+    </div>
+    <div class="highlight-item reveal reveal-delay-3">
+      <span class="highlight-num">96%+</span>
+      <span class="highlight-label">Committed Occupancy</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════ EXPERIENCE ════ -->
+<section id="experience">
+  <div class="exp-inner">
+    <div class="exp-header reveal">
+      <p class="section-eyebrow">Career</p>
+      <h2 class="section-title">Professional Experience</h2>
+    </div>
+
+    <div class="timeline">
+
+      <!-- SLG -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-company">Singapore Land Group Limited</div>
+        <div class="timeline-meta">
+          <span class="timeline-role">Assistant General Manager, Commercial</span>
+          <span class="timeline-sep">·</span>
+          <span class="timeline-period">Mar 2013 – Present</span>
+        </div>
+
+        <p class="exp-sub-label">Strategic Asset Transformation</p>
+        <ul class="exp-bullets">
+          <li>Led end-to-end Asset Enhancement Initiative (A&A) for Singapore Land Tower, repositioning it as a contemporary, experience-led workplace destination — successfully restoring committed occupancy to above 96% following the redevelopment period</li>
+          <li>Drove integrated placemaking and tenant engagement strategies to strengthen the building's commercial leasing proposition within the Raffles Place precinct</li>
+        </ul>
+
+        <p class="exp-sub-label">Portfolio & Investment</p>
+        <ul class="exp-bullets">
+          <li>Directly responsible for Singapore Land Tower (~515,000 sq ft) and Tampines Plaza 1 & 2 (~305,000 sq ft); previously held direct coverage of UIC Building and SGX Centre, across Grade A CBD and suburban commercial assets</li>
+          <li>Involved in redevelopment strategy for UIC Building and participated in due diligence for commercial land and asset acquisitions</li>
+        </ul>
+
+        <p class="exp-sub-label">Commercial Leasing Performance</p>
+        <ul class="exp-bullets">
+          <li>Drove sustained, high occupancy performance through proactive leasing strategy, disciplined lease management and active tenant retention — consistently maintaining occupancy well above market norms</li>
+          <li>Led commercial leasing negotiations with financial institutions, legal firms and multinational corporations, securing long-term income stability and quality tenancy</li>
+        </ul>
+
+        <p class="exp-sub-label">Placemaking & Precinct Strategy</p>
+        <ul class="exp-bullets">
+          <li>Key representative in the Raffles Place Business Improvement District (BID) initiative; led cross-agency collaboration with URA, NParks and NEA</li>
+          <li>Team Lead for Raffles Place Park Rejuvenation — contributing to destination branding and public realm improvement</li>
+        </ul>
+      </div>
+
+      <!-- JLL -->
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-company">Jones Lang LaSalle (JLL)</div>
+        <div class="timeline-meta">
+          <span class="timeline-role">Senior Manager</span>
+          <span class="timeline-sep">·</span>
+          <span class="timeline-period">Jul 2011 – Feb 2013</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Delivered commercial leasing and strategic advisory services across office and hi-tech sectors, advising occupiers and landlords on leasing strategy and space optimisation</li>
+          <li>Managed key institutional accounts including JPMorgan, MSD and Perkin Elmer</li>
+        </ul>
+      </div>
+
+      <!-- JTC -->
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-company">JTC Corporation</div>
+        <div class="timeline-meta">
+          <span class="timeline-role">Deputy Manager, Marketing & Lease Management</span>
+          <span class="timeline-sep">·</span>
+          <span class="timeline-period">Jun 2006 – Jun 2011</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Major contributor to the marketing and leasing of hi-tech and biomedical spaces across Biopolis and Tuas Biomedical Park</li>
+          <li>Collaborated with EDB on business development and investment attraction, growing Singapore's biomedical and R&D ecosystem</li>
+          <li>Key role in development and execution of Biopolis Phases 3–5, including tender leadership and land allocation</li>
+          <li>Contributed to the review of the original one-north Masterplan, providing operational insights to inform planning refinements and precinct strategy</li>
+        </ul>
+      </div>
+
+    </div><!-- /timeline -->
+  </div>
+</section>
+
+<!-- ════ CREDENTIALS ════ -->
+<section id="credentials">
+  <div class="reveal">
+    <p class="section-eyebrow">Education</p>
+    <h2 class="section-title">Academic<br>Qualifications</h2>
+
+    <div style="margin-top: 40px;">
+      <div class="cred-item reveal reveal-delay-1">
+        <div class="cred-title">Master of Urban Planning</div>
+        <div class="cred-sub">Distinction</div>
+        <div class="cred-detail">University of Melbourne</div>
+      </div>
+      <div class="cred-item reveal reveal-delay-2">
+        <div class="cred-title">Bachelor of Science (Real Estate) Honours</div>
+        <div class="cred-sub">Honours</div>
+        <div class="cred-detail">National University of Singapore</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal reveal-delay-2">
+    <p class="section-eyebrow">Recognition</p>
+    <h2 class="section-title">Awards &amp;<br>Honours</h2>
+
+    <div style="margin-top: 40px;">
+      <div class="cred-item reveal reveal-delay-1">
+        <div class="cred-title">Singapore Innovation Award</div>
+        <div class="cred-sub">2010</div>
+        <div class="cred-detail">Ministry of Trade and Industry</div>
+      </div>
+      <div class="cred-item reveal reveal-delay-2">
+        <div class="cred-title">Commendable Quality Service Award</div>
+        <div class="cred-sub">2010 & 2011</div>
+        <div class="cred-detail">JTC Corporation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CONTACT ════ -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-eyebrow" style="justify-content:center; margin-bottom:0;">
+      <span style="display:none"></span>Let's Connect
+    </p>
+    <h2 class="contact-name reveal">Cynthia Liang Sing Ling</h2>
+    <p class="reveal reveal-delay-1" style="font-size:0.85rem; color:rgba(250,248,243,0.4); font-weight:300; letter-spacing:0.08em;">
+      Open to senior commercial real estate opportunities in Singapore
+    </p>
+    <div class="contact-links">
+      <a href="mailto:liangcynthia@gmail.com" class="contact-link reveal reveal-delay-1">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">liangcynthia@gmail.com</span>
+      </a>
+      <a href="tel:+6596959691" class="contact-link reveal reveal-delay-2">
+        <span class="contact-link-label">Mobile</span>
+        <span class="contact-link-value">+65 9695 9691</span>
+      </a>
+      <div class="contact-link reveal reveal-delay-3">
+        <span class="contact-link-label">Based in</span>
+        <span class="contact-link-value">Singapore</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Cynthia Liang Sing Ling</div>
+  <div class="footer-note">Commercial Real Estate · Singapore · 2025</div>
+</footer>
+
+<script>
+// ── Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .skill-tag, .highlight-item, .timeline-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.classList.add('hover');
+    ring.classList.add('hover');
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.classList.remove('hover');
+    ring.classList.remove('hover');
+  });
+});
+
+// ── Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+// ── Smooth nav clicks
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
